@@ -21,6 +21,15 @@ class TestCalculator(unittest.TestCase):
     def test_addition_decimal_numbers(self):
         self.assertAlmostEqual(calculate(1.5, 2.5, "+"), 4.0)
 
+    def test_addition_large_numbers(self):
+        self.assertEqual(calculate(1_000_000, 2_000_000, "+"), 3_000_000)
+
+    def test_addition_is_commutative(self):
+        self.assertEqual(calculate(7, 2, "+"), calculate(2, 7, "+"))
+
+    def test_addition_int_and_float(self):
+        self.assertAlmostEqual(calculate(2, 0.5, "+"), 2.5)
+
     # Invalid operations and inputs "Negative Testing"
     def test_unsupported_operation_raises_error(self):
         with self.assertRaises(ValueError):
